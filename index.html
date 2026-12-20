@@ -4,39 +4,30 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portal Operasional &amp; Finance — IDM</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-overlay: linear-gradient(180deg, rgba(10, 15, 29, 0.72) 0%, rgba(15, 23, 42, 0.62) 50%, rgba(9, 13, 24, 0.82) 100%);
-      --bg-card: rgba(17, 24, 39, 0.72);
-      --bg-card-hover: rgba(24, 34, 54, 0.88);
-      --bg-modal: rgba(15, 23, 42, 0.96);
-      --border-subtle: rgba(251, 191, 36, 0.22);
-      --border-glow: rgba(251, 191, 36, 0.65);
+      --bg-overlay: linear-gradient(180deg, rgba(10, 15, 29, 0.74) 0%, rgba(15, 23, 42, 0.64) 50%, rgba(9, 13, 24, 0.86) 100%);
+      --bg-card: rgba(17, 24, 39, 0.8);
+      --bg-card-hover: rgba(24, 34, 54, 0.94);
+      --bg-modal: #0f172a;
+      --border-subtle: rgba(251, 191, 36, 0.25);
+      --border-glow: rgba(251, 191, 36, 0.75);
       --text-main: #fffbeb;
       --text-muted: #e2e8f0;
       --accent-gold: #fbbf24;
-      --accent-sun: #f59e0b;
-      --accent-sea: #38bdf8;
-      --accent-emerald: #34d399;
-      --shadow-card: 0 20px 45px -15px rgba(0, 0, 0, 0.75);
+      --shadow-card: 0 20px 45px -15px rgba(0, 0, 0, 0.78);
     }
 
     body.light-mode {
-      --bg-overlay: linear-gradient(180deg, rgba(255, 251, 235, 0.68) 0%, rgba(248, 250, 252, 0.62) 55%, rgba(254, 243, 199, 0.76) 100%);
-      --bg-card: rgba(255, 255, 255, 0.82);
-      --bg-card-hover: rgba(255, 255, 255, 0.95);
-      --bg-modal: rgba(255, 255, 255, 0.98);
-      --border-subtle: rgba(180, 83, 9, 0.22);
-      --border-glow: rgba(217, 119, 6, 0.6);
+      --bg-overlay: linear-gradient(180deg, rgba(255, 251, 235, 0.72) 0%, rgba(248, 250, 252, 0.66) 55%, rgba(254, 243, 199, 0.8) 100%);
+      --bg-card: rgba(255, 255, 255, 0.88);
+      --bg-card-hover: rgba(255, 255, 255, 0.98);
+      --bg-modal: #ffffff;
+      --border-subtle: rgba(180, 83, 9, 0.25);
+      --border-glow: rgba(217, 119, 6, 0.7);
       --text-main: #1e293b;
       --text-muted: #334155;
       --accent-gold: #b45309;
-      --accent-sun: #d97706;
-      --accent-sea: #0284c7;
-      --accent-emerald: #059669;
       --shadow-card: 0 18px 36px -14px rgba(15, 23, 42, 0.25);
     }
 
@@ -47,31 +38,31 @@
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       color: var(--text-main);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow-x: hidden;
-      background-color: #0f172a;
-      background-image: url('./bg-sunny.jpg');
+      background-color: #111827;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(245, 158, 11, 0.28), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(14, 165, 233, 0.25), transparent 50%),
+        url('./bg-sunny.jpg');
       background-size: cover;
       background-position: center center;
       background-attachment: fixed;
       background-repeat: no-repeat;
       position: relative;
-      transition: color 0.25s ease;
     }
 
-    /* Lapisan kontras agar teks & tombol selalu jelas di atas gambar */
     .bg-scrim {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       background: var(--bg-overlay);
-      transition: background 0.25s ease;
     }
 
     header, main, footer, .modal-backdrop {
@@ -81,11 +72,12 @@
 
     /* Header */
     header {
-      max-width: 1120px;
+      max-width: 1160px;
       width: 100%;
       margin: 0 auto;
-      padding: 22px 24px 0;
+      padding: 20px 24px 0;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
@@ -96,23 +88,22 @@
       align-items: center;
       gap: 12px;
       padding: 8px 14px 8px 10px;
-      border-radius: 16px;
+      border-radius: 14px;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      backdrop-filter: blur(10px);
     }
 
     .brand-logo {
       width: 40px;
       height: 40px;
-      border-radius: 11px;
+      border-radius: 10px;
       background: linear-gradient(135deg, #f59e0b, #b45309);
-      display: grid;
-      place-items: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-weight: 800;
       font-size: 15px;
       color: #fffbeb;
-      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.4);
     }
 
     .brand-text h2 {
@@ -127,80 +118,68 @@
 
     .top-actions {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .clock-pill {
-      padding: 9px 14px;
-      border-radius: 12px;
+      padding: 8px 12px;
+      border-radius: 10px;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--text-muted);
-      backdrop-filter: blur(10px);
     }
 
-    .guide-btn {
+    .action-btn {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 9px 15px;
-      border-radius: 12px;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
       border: 1px solid var(--border-glow);
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(180, 83, 9, 0.28));
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.3), rgba(180, 83, 9, 0.3));
       color: var(--text-main);
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
-      backdrop-filter: blur(10px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .guide-btn:hover {
-      transform: translateY(-2px);
+    .action-btn:hover {
       border-color: var(--accent-gold);
+      transform: translateY(-1px);
     }
 
     .theme-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       border: 1px solid var(--border-subtle);
       background: var(--bg-card);
       color: var(--accent-gold);
       cursor: pointer;
-      display: grid;
-      place-items: center;
-      backdrop-filter: blur(10px);
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      font-size: 16px;
     }
 
-    .theme-btn:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-glow);
-    }
-
-    /* Main & Hero */
+    /* Main */
     main {
-      max-width: 1120px;
+      max-width: 1160px;
       width: 100%;
       margin: 0 auto;
-      padding: 36px 24px 44px;
+      padding: 30px 24px 40px;
     }
 
     .hero {
       text-align: center;
-      max-width: 700px;
-      margin: 0 auto 38px;
-      padding: 28px 24px;
-      border-radius: 24px;
+      max-width: 720px;
+      margin: 0 auto 32px;
+      padding: 26px 22px;
+      border-radius: 22px;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      backdrop-filter: blur(12px);
       box-shadow: var(--shadow-card);
     }
 
@@ -208,204 +187,185 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 5px 13px;
       border-radius: 999px;
-      background: rgba(245, 158, 11, 0.18);
-      border: 1px solid rgba(251, 191, 36, 0.4);
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(251, 191, 36, 0.45);
       color: var(--accent-gold);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 14px;
-    }
-
-    .badge-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 8px #34d399;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
     }
 
     .hero h1 {
-      font-size: clamp(26px, 3.8vw, 38px);
+      font-size: clamp(24px, 3.6vw, 36px);
       font-weight: 800;
-      line-height: 1.18;
-      letter-spacing: -0.02em;
+      line-height: 1.2;
       margin-bottom: 10px;
     }
 
     .hero p {
       color: var(--text-muted);
-      font-size: 14.5px;
-      line-height: 1.6;
+      font-size: 14px;
+      line-height: 1.55;
     }
 
     .search-wrap {
-      max-width: 440px;
-      margin: 20px auto 0;
-      position: relative;
+      max-width: 460px;
+      margin: 18px auto 0;
     }
 
     .search-wrap input {
       width: 100%;
-      padding: 12px 16px 12px 42px;
-      border-radius: 12px;
+      padding: 11px 16px;
+      border-radius: 11px;
       border: 1px solid var(--border-subtle);
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 23, 42, 0.65);
       color: #fffbeb;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13.5px;
       outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     body.light-mode .search-wrap input {
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.92);
       color: #1e293b;
     }
 
-    .search-wrap input::placeholder {
-      color: #cbd5e1;
-    }
-
-    body.light-mode .search-wrap input::placeholder {
-      color: #64748b;
-    }
-
-    .search-wrap input:focus {
-      border-color: var(--accent-gold);
-      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.25);
-    }
-
-    .search-wrap svg {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--accent-gold);
-      width: 18px;
-      height: 18px;
-    }
-
-    /* Cards Grid */
+    /* Cards */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 22px;
+      gap: 20px;
     }
 
     .card {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 26px;
-      border-radius: 20px;
+      padding: 24px;
+      border-radius: 18px;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      backdrop-filter: blur(12px);
       text-decoration: none;
       color: inherit;
       box-shadow: var(--shadow-card);
-      transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
     .card:hover {
-      transform: translateY(-6px);
+      transform: translateY(-5px);
       background: var(--bg-card-hover);
       border-color: var(--card-accent, var(--border-glow));
     }
 
     .card-top {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .icon-box {
-      width: 50px;
-      height: 50px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
       background: var(--icon-bg);
-      color: var(--card-accent);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     .tag {
       font-size: 11px;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 4px 10px;
       border-radius: 8px;
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(251, 191, 36, 0.28);
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.3);
       color: var(--accent-gold);
-      letter-spacing: 0.04em;
     }
 
     .card h3 {
-      font-size: 19.5px;
+      font-size: 19px;
       font-weight: 700;
       margin-bottom: 8px;
     }
 
     .card p {
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--text-muted);
       line-height: 1.55;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .card-meta {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .chip {
       font-size: 11.5px;
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 6px;
-      background: rgba(251, 191, 36, 0.12);
+      background: rgba(251, 191, 36, 0.14);
       color: var(--text-main);
-      font-weight: 500;
+    }
+
+    .sub-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .sub-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 11px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border-subtle);
+      transition: border-color 0.2s ease, transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    body.light-mode .sub-link {
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .sub-link:hover {
+      border-color: var(--accent-gold);
+      background: rgba(245, 158, 11, 0.2);
+      transform: translateY(-1px);
     }
 
     .card-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 15px;
+      padding-top: 14px;
       border-top: 1px solid var(--border-subtle);
       font-size: 13.5px;
       font-weight: 700;
       color: var(--card-accent);
     }
 
-    .arrow {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: var(--icon-bg);
-      transition: transform 0.22s ease;
-    }
-
-    .card:hover .arrow {
-      transform: translateX(4px);
-    }
-
     /* Modal Guide */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.76);
+      background: rgba(2, 6, 23, 0.78);
       display: none;
       align-items: center;
       justify-content: center;
@@ -419,13 +379,13 @@
 
     .modal-box {
       width: 100%;
-      max-width: 700px;
-      max-height: 86vh;
+      max-width: 720px;
+      max-height: 85vh;
       overflow-y: auto;
-      border-radius: 20px;
+      border-radius: 18px;
       background: var(--bg-modal);
       border: 1px solid var(--border-glow);
-      padding: 28px;
+      padding: 24px;
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
     }
 
@@ -433,21 +393,15 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 16px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--border-subtle);
-      margin-bottom: 20px;
-    }
-
-    .modal-header h3 {
-      font-size: 19px;
-      font-weight: 800;
+      margin-bottom: 16px;
     }
 
     .close-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
       border: 1px solid var(--border-subtle);
       background: transparent;
       color: var(--text-main);
@@ -459,17 +413,17 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .tab-btn {
-      padding: 8px 14px;
-      border-radius: 10px;
+      padding: 7px 13px;
+      border-radius: 9px;
       border: 1px solid var(--border-subtle);
       background: transparent;
       color: var(--text-muted);
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -482,9 +436,8 @@
 
     .guide-panel {
       display: none;
-      line-height: 1.65;
-      font-size: 14px;
-      color: var(--text-main);
+      line-height: 1.6;
+      font-size: 13.5px;
     }
 
     .guide-panel.active {
@@ -493,58 +446,51 @@
 
     .guide-panel p {
       color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .guide-panel ol, .guide-panel ul {
+      padding-left: 20px;
       margin-bottom: 12px;
     }
 
-    .guide-panel ol {
-      padding-left: 20px;
-      margin-bottom: 14px;
-    }
-
     .guide-panel li {
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
 
     .tip-box {
-      padding: 12px 16px;
-      border-radius: 12px;
-      background: rgba(245, 158, 11, 0.14);
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.15);
       border: 1px solid rgba(251, 191, 36, 0.35);
-      font-size: 13px;
-      color: var(--text-main);
+      font-size: 12.5px;
     }
 
-    /* Footer */
     footer {
-      max-width: 1120px;
+      max-width: 1160px;
       width: 100%;
       margin: 0 auto;
-      padding: 16px 24px 26px;
+      padding: 14px 24px 24px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      font-size: 12.5px;
+      gap: 10px;
+      font-size: 12px;
       color: var(--text-muted);
     }
 
     footer > span {
       padding: 6px 12px;
-      border-radius: 10px;
+      border-radius: 9px;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      backdrop-filter: blur(8px);
     }
 
     @media (max-width: 640px) {
       body { background-attachment: scroll; }
       .clock-pill { display: none; }
-      header { padding-top: 16px; }
-      main { padding: 24px 16px 34px; }
-      .hero { padding: 20px 16px; }
-      .card { padding: 20px; }
-      .modal-box { padding: 20px; }
+      .sub-links { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -562,58 +508,33 @@
 
     <div class="top-actions">
       <div class="clock-pill" id="liveClock">Memuat waktu...</div>
-      <button class="guide-btn" id="openGuideBtn" type="button">
-        <span>📘</span>
-        <span>Guide</span>
-      </button>
-      <button class="theme-btn" id="themeToggle" type="button" title="Ganti Tema" aria-label="Ganti Tema">
-        <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="5"></circle>
-          <line x1="12" y1="1" x2="12" y2="3"></line>
-          <line x1="12" y1="21" x2="12" y2="23"></line>
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-          <line x1="1" y1="12" x2="3" y2="12"></line>
-          <line x1="21" y1="12" x2="23" y2="12"></line>
-          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-        </svg>
-      </button>
+      <button class="action-btn" id="pickBgBtn" type="button">🖼️ Pasang BG</button>
+      <input type="file" id="bgFileInput" accept="image/*" style="display:none" />
+      <button class="action-btn" id="openGuideBtn" type="button">📘 Guide</button>
+      <button class="theme-btn" id="themeToggle" type="button" title="Ganti Tema">☀️</button>
     </div>
   </header>
 
   <main>
     <section class="hero">
-      <div class="badge">
-        <span class="badge-dot"></span>
-        Workspace Operasional Terpadu
-      </div>
-      <h1>Menu Akses Aplikasi Finance &amp; Administrasi</h1>
-      <p>Pilih modul kerja di bawah untuk monitoring saldo kas kecil, reminder RRAK toko, maupun rekonsiliasi RAB/LPD secara real-time.</p>
+      <div class="badge">● Workspace Operasional Terpadu</div>
+      <h1>Pusat Akses Aplikasi Finance &amp; Administrasi</h1>
+      <p>Pilih modul kerja di bawah untuk Petty Cash, RRAK, LPD, Permohonan Uang Muka (PUM), maupun Approval TTF per cabang.</p>
 
       <div class="search-wrap">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-        <input type="text" id="searchInput" placeholder="Cari modul (misal: Petty Cash, RRAK, LPD, KBS)..." />
+        <input type="text" id="searchInput" placeholder="🔍 Cari modul (Petty Cash, RRAK, LPD, PUM, TTF, LBK, TGR, PRG)..." />
       </div>
     </section>
 
     <section class="grid" id="appGrid">
+      <!-- 1. Petty Cash IDM -->
       <a href="https://tomiaimer.github.io/Petty-Cash-IDM/" target="_blank" rel="noopener noreferrer"
          class="card"
          data-keywords="petty cash kas kecil kbs bkk saldo lebak tangerang parung isentral"
-         style="--card-accent: #34d399; --icon-bg: rgba(52, 211, 153, 0.16);">
+         style="--card-accent: #34d399; --icon-bg: rgba(52, 211, 153, 0.18);">
         <div>
           <div class="card-top">
-            <div class="icon-box">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
-                <line x1="2" y1="10" x2="22" y2="10"></line>
-                <circle cx="16" cy="15" r="1.5"></circle>
-              </svg>
-            </div>
+            <div class="icon-box">💰</div>
             <span class="tag">KAS &amp; PTJ</span>
           </div>
           <h3>Petty Cash IDM</h3>
@@ -626,23 +547,18 @@
         </div>
         <div class="card-footer">
           <span>Buka Aplikasi</span>
-          <span class="arrow">→</span>
+          <span>→</span>
         </div>
       </a>
 
+      <!-- 2. Sistem RRAK -->
       <a href="https://tomiaimer.github.io/RRAK/" target="_blank" rel="noopener noreferrer"
          class="card"
          data-keywords="rrak whatsapp reminder csv toko kurset nik am as"
-         style="--card-accent: #38bdf8; --icon-bg: rgba(56, 189, 248, 0.16);">
+         style="--card-accent: #38bdf8; --icon-bg: rgba(56, 189, 248, 0.18);">
         <div>
           <div class="card-top">
-            <div class="icon-box">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                <line x1="8" y1="9" x2="16" y2="9"></line>
-                <line x1="8" y1="13" x2="13" y2="13"></line>
-              </svg>
-            </div>
+            <div class="icon-box">💬</div>
             <span class="tag">MONITORING TOKO</span>
           </div>
           <h3>Sistem RRAK</h3>
@@ -655,126 +571,193 @@
         </div>
         <div class="card-footer">
           <span>Buka Aplikasi</span>
-          <span class="arrow">→</span>
+          <span>→</span>
         </div>
       </a>
 
+      <!-- 3. LPD Smart Rekon -->
       <a href="https://tomiaimer.github.io/LPD/" target="_blank" rel="noopener noreferrer"
          class="card"
-         data-keywords="lpd rab oracle dff peremajaan toko rekonsiliasi pdf excel"
-         style="--card-accent: #fbbf24; --icon-bg: rgba(251, 191, 36, 0.16);">
+         data-keywords="lpd rab fupc oracle dff peremajaan toko rekonsiliasi pdf excel"
+         style="--card-accent: #fbbf24; --icon-bg: rgba(251, 191, 36, 0.18);">
         <div>
           <div class="card-top">
-            <div class="icon-box">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <path d="M9 15l2 2 4-4"></path>
-              </svg>
-            </div>
+            <div class="icon-box">📑</div>
             <span class="tag">REKONSILIASI</span>
           </div>
           <h3>LPD Smart Rekon</h3>
-          <p>Ekstraksi anggaran RAB (PDF/Excel) dan pencocokan realisasi otomatis terhadap data Invoice &amp; Oracle DFF.</p>
+          <p>Ekstraksi anggaran RAB (PDF/Excel) dan pencocokan realisasi otomatis terhadap data Invoice FUPC &amp; Oracle DFF.</p>
           <div class="card-meta">
             <span class="chip">PDF &amp; Excel RAB</span>
             <span class="chip">Oracle DFF</span>
-            <span class="chip">MASTER LPD</span>
+            <span class="chip">FUPC</span>
           </div>
         </div>
         <div class="card-footer">
           <span>Buka Aplikasi</span>
-          <span class="arrow">→</span>
+          <span>→</span>
         </div>
       </a>
+
+      <!-- 4. Web PUM -->
+      <a href="https://tomiaimer.github.io/MPUM/" target="_blank" rel="noopener noreferrer"
+         class="card"
+         data-keywords="pum permohonan uang muka mpum pengajuan kas advance"
+         style="--card-accent: #a78bfa; --icon-bg: rgba(167, 139, 250, 0.18);">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">🧾</div>
+            <span class="tag">PERMOHONAN</span>
+          </div>
+          <h3>Web PUM</h3>
+          <p>Pengajuan dan pemantauan Permohonan Uang Muka (PUM) untuk kebutuhan operasional cabang secara terpusat.</p>
+          <div class="card-meta">
+            <span class="chip">MPUM</span>
+            <span class="chip">Uang Muka</span>
+            <span class="chip">Tracking</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span>Buka Aplikasi</span>
+          <span>→</span>
+        </div>
+      </a>
+
+      <!-- 5. Web Approve TTF (4 Link per Cabang & Approver) -->
+      <div class="card"
+           data-keywords="approve ttf approver lbk lebak prg parung tgr tangerang cabang persetujuan"
+           style="--card-accent: #fb7185; --icon-bg: rgba(251, 113, 133, 0.18);">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">✅</div>
+            <span class="tag">4 LINK CABANG</span>
+          </div>
+          <h3>Web Approve TTF</h3>
+          <p>Jalur persetujuan TTF terpisah untuk Approver utama dan tiap cabang agar proses validasi tidak tercampur.</p>
+
+          <div class="sub-links">
+            <a class="sub-link" href="https://s.id/ttf-approver" target="_blank" rel="noopener noreferrer">
+              <span>Approver</span>
+              <span>↗</span>
+            </a>
+            <a class="sub-link" href="https://s.id/ttf-lbk" target="_blank" rel="noopener noreferrer">
+              <span>Lebak (LBK)</span>
+              <span>↗</span>
+            </a>
+            <a class="sub-link" href="https://s.id/ttf-prg" target="_blank" rel="noopener noreferrer">
+              <span>Parung (PRG)</span>
+              <span>↗</span>
+            </a>
+            <a class="sub-link" href="https://s.id/ttf-tgr" target="_blank" rel="noopener noreferrer">
+              <span>Tangerang (TGR)</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span>Pilih Jalur Approval di Atas</span>
+          <span>4/4</span>
+        </div>
+      </div>
     </section>
   </main>
 
-  <div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+  <div class="modal-backdrop" id="guideModal">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 id="guideTitle">📘 Panduan Penggunaan Portal &amp; Aplikasi</h3>
-        <button class="close-btn" id="closeGuideBtn" type="button" aria-label="Tutup">&times;</button>
+        <h3>📘 Panduan Penggunaan Portal &amp; Aplikasi</h3>
+        <button class="close-btn" id="closeGuideBtn" type="button">&times;</button>
       </div>
 
       <div class="guide-tabs">
         <button class="tab-btn active" data-tab="tab-umum" type="button">Alur Utama</button>
-        <button class="tab-btn" data-tab="tab-petty" type="button">Petty Cash IDM</button>
-        <button class="tab-btn" data-tab="tab-rrak" type="button">Sistem RRAK</button>
-        <button class="tab-btn" data-tab="tab-lpd" type="button">LPD Smart</button>
+        <button class="tab-btn" data-tab="tab-petty" type="button">Petty Cash &amp; PUM</button>
+        <button class="tab-btn" data-tab="tab-approve" type="button">Approve TTF</button>
+        <button class="tab-btn" data-tab="tab-rrak-lpd" type="button">RRAK &amp; LPD</button>
       </div>
 
       <div class="guide-panel active" id="tab-umum">
-        <p>Portal ini menyatukan seluruh tautan kerja berbasis GitHub Pages agar mudah dibuka dari laptop maupun HP tanpa instalasi server lokal.</p>
+        <p>Portal ini menyatukan seluruh tautan kerja berbasis GitHub Pages dan pintasan persetujuan dalam satu layar.</p>
         <ol>
-          <li><strong>Pilih Modul:</strong> Klik salah satu kartu aplikasi sesuai kebutuhan kerja harian.</li>
-          <li><strong>Gunakan Pencarian Cepat:</strong> Ketik kata kunci (seperti <em>KBS</em>, <em>NIK</em>, atau <em>DFF</em>) di kolom cari untuk menyaring kartu.</li>
-          <li><strong>Sesuaikan Tampilan:</strong> Klik tombol tema di pojok kanan atas untuk mengganti mode terang atau gelap.</li>
+          <li><strong>Pilih Modul:</strong> Klik kartu aplikasi atau tombol cabang pada <em>Web Approve TTF</em>.</li>
+          <li><strong>Pasang Background Lokal:</strong> Klik <em>🖼️ Pasang BG</em> untuk memilih gambar kapal dari perangkat (tersimpan di browser).</li>
+          <li><strong>Upload ke GitHub:</strong> Simpan gambar sebagai <code>bg-sunny.jpg</code> sejajar dengan <code>index.html</code>.</li>
         </ol>
-        <div class="tip-box"><strong>Tips:</strong> Pastikan file <code>bg-sunny.jpg</code> berada di folder yang sama dengan <code>index.html</code> agar background tampil di semua perangkat.</div>
+        <div class="tip-box"><strong>Tips:</strong> Ketik <em>LBK</em>, <em>TGR</em>, <em>PRG</em>, <em>PUM</em>, atau <em>TTF</em> di kolom cari untuk menyaring modul secara instan.</div>
       </div>
 
       <div class="guide-panel" id="tab-petty">
-        <p>Digunakan untuk memantau posisi kas kecil, uang tunai, serta mutasi KBS dan BKK lintas cabang.</p>
+        <p>Kelola saldo kas kecil sekaligus pengajuan Permohonan Uang Muka (PUM) sebelum realisasi atau tutup buku.</p>
         <ol>
-          <li>Buka <strong>Petty Cash IDM</strong> lalu periksa saldo cabang (Lebak, Tangerang, Parung) dan kas fisik.</li>
-          <li>Perbarui status KBS/BKK serta tanggal poin 5A / status iSentral sesuai bukti transaksi terbaru.</li>
-          <li>Pastikan data tersinkronisasi ke Google Sheets sebelum mencetak atau mengunduh rekap.</li>
+          <li>Ajukan atau cek status uang muka di <strong>Web PUM</strong> (<code>MPUM</code>).</li>
+          <li>Pantau saldo cabang, uang tunai, serta mutasi KBS/BKK dan iSentral di <strong>Petty Cash IDM</strong>.</li>
         </ol>
-        <div class="tip-box"><strong>Cek Rutin:</strong> Pastikan selisih saldo cabang, uang tunai, KBS, dan BKK selalu terkontrol sebelum tutup buku harian.</div>
+        <div class="tip-box"><strong>Cek Rutin:</strong> Pastikan pengajuan uang muka sudah tercatat sebelum rekonsiliasi PTJ.</div>
       </div>
 
-      <div class="guide-panel" id="tab-rrak">
-        <p>Digunakan untuk menggabungkan data CSV toko, menyusun rekap AM/AS, dan mengirim pengingat WhatsApp.</p>
-        <ol>
-          <li>Buka <strong>Sistem RRAK</strong> dan unggah file CSV toko maupun data kontak/NIK.</li>
-          <li>Periksa rekap jumlah toko, kode/nama toko, serta ringkasan per AM dan AS.</li>
-          <li>Gunakan tombol pengingat WhatsApp untuk mengirim pesan rapi sesuai target penerima.</li>
-        </ol>
-        <div class="tip-box"><strong>Catatan:</strong> Gunakan NIK sebagai kunci utama kontak agar tidak tertukar saat ada nama yang mirip.</div>
+      <div class="guide-panel" id="tab-approve">
+        <p><strong>Web Approve TTF</strong> menyediakan 4 tautan terpisah sesuai peran dan wilayah:</p>
+        <ul>
+          <li><strong>Approver:</strong> <code>s.id/ttf-approver</code></li>
+          <li><strong>Lebak (LBK):</strong> <code>s.id/ttf-lbk</code></li>
+          <li><strong>Parung (PRG):</strong> <code>s.id/ttf-prg</code></li>
+          <li><strong>Tangerang (TGR):</strong> <code>s.id/ttf-tgr</code></li>
+        </ul>
+        <div class="tip-box"><strong>Catatan:</strong> Gunakan link cabang yang sesuai agar antrean persetujuan tidak tertukar antar-wilayah.</div>
       </div>
 
-      <div class="guide-panel" id="tab-lpd">
-        <p>Digunakan untuk mencocokkan anggaran RAB terhadap realisasi Invoice dan data Oracle DFF.</p>
-        <ol>
-          <li>Buka <strong>LPD Smart Rekon</strong> dan unggah file RAB (Excel/PDF/memo) serta data realisasi / Oracle DFF.</li>
-          <li>Tinjau kesesuaian nomor RAB, PLU, dan uraian pekerjaan agar tidak terjadi perhitungan ganda.</li>
-          <li>Cek item yang belum terealisasi untuk ditindaklanjuti pada proses rekonsiliasi berikutnya.</li>
-        </ol>
-        <div class="tip-box"><strong>Akurasi Data:</strong> Pertahankan format angka/PLU (termasuk nol di depan) agar pencocokan antar-file tetap presisi.</div>
+      <div class="guide-panel" id="tab-rrak-lpd">
+        <p>Gunakan <strong>Sistem RRAK</strong> untuk rekap CSV toko &amp; reminder WA, serta <strong>LPD Smart Rekon</strong> untuk pencocokan RAB terhadap FUPC dan Oracle DFF.</p>
+        <div class="tip-box"><strong>Akurasi Data:</strong> Pertahankan NIK sebagai kunci kontak dan format PLU/angka saat mencocokkan file.</div>
       </div>
     </div>
   </div>
 
   <footer>
-    <span>© 2026 Finance kanwil 2 &amp; Aimer</span>
-    <span>Single-File Static Portal • GitHub Pages</span>
+    <span>© 2026 Branch Finance &amp; Admin Tools</span>
+    <span>5 Modul Terhubung • Single-File Portal</span>
   </footer>
 
   <script>
     function updateClock() {
       const now = new Date();
-      const options = {
-        weekday: 'short',
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit'
-      };
       document.getElementById('liveClock').textContent =
-        now.toLocaleDateString('id-ID', options) + ' WIB';
+        now.toLocaleDateString('id-ID', {
+          weekday: 'short', day: '2-digit', month: 'short', year: 'numeric',
+          hour: '2-digit', minute: '2-digit'
+        }) + ' WIB';
     }
     updateClock();
     setInterval(updateClock, 30000);
 
+    const savedBg = localStorage.getItem('portal_custom_bg');
+    if (savedBg) {
+      document.body.style.backgroundImage = `url('${savedBg}')`;
+    }
+    const pickBgBtn = document.getElementById('pickBgBtn');
+    const bgFileInput = document.getElementById('bgFileInput');
+    pickBgBtn.addEventListener('click', () => bgFileInput.click());
+    bgFileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const dataUrl = ev.target.result;
+        document.body.style.backgroundImage = `url('${dataUrl}')`;
+        try { localStorage.setItem('portal_custom_bg', dataUrl); } catch (err) {}
+      };
+      reader.readAsDataURL(file);
+    });
+
     const themeBtn = document.getElementById('themeToggle');
     if (localStorage.getItem('portal_theme') === 'light') {
       document.body.classList.add('light-mode');
+      themeBtn.textContent = '🌙';
     }
     themeBtn.addEventListener('click', () => {
       document.body.classList.toggle('light-mode');
       const isLight = document.body.classList.contains('light-mode');
+      themeBtn.textContent = isLight ? '🌙' : '☀️';
       localStorage.setItem('portal_theme', isLight ? 'light' : 'dark');
     });
 
@@ -789,17 +772,14 @@
     });
 
     const guideModal = document.getElementById('guideModal');
-    const openGuideBtn = document.getElementById('openGuideBtn');
-    const closeGuideBtn = document.getElementById('closeGuideBtn');
-    const tabBtns = document.querySelectorAll('.tab-btn');
-    const guidePanels = document.querySelectorAll('.guide-panel');
-
-    openGuideBtn.addEventListener('click', () => guideModal.classList.add('open'));
-    closeGuideBtn.addEventListener('click', () => guideModal.classList.remove('open'));
+    document.getElementById('openGuideBtn').addEventListener('click', () => guideModal.classList.add('open'));
+    document.getElementById('closeGuideBtn').addEventListener('click', () => guideModal.classList.remove('open'));
     guideModal.addEventListener('click', (e) => {
       if (e.target === guideModal) guideModal.classList.remove('open');
     });
 
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const guidePanels = document.querySelectorAll('.guide-panel');
     tabBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         tabBtns.forEach(b => b.classList.remove('active'));
