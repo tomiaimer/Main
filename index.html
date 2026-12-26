@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal Operasional &amp; Finance — IDM</title>
+  <title>Portal Operasional &amp; Finance — IDM (v2.0)</title>
   <style>
     :root {
-      --bg-overlay: linear-gradient(180deg, rgba(10, 15, 29, 0.74) 0%, rgba(15, 23, 42, 0.64) 50%, rgba(9, 13, 24, 0.86) 100%);
-      --bg-card: rgba(17, 24, 39, 0.8);
-      --bg-card-hover: rgba(24, 34, 54, 0.94);
+      --bg-overlay: linear-gradient(180deg, rgba(10, 15, 29, 0.78) 0%, rgba(15, 23, 42, 0.68) 50%, rgba(9, 13, 24, 0.88) 100%);
+      --bg-card: rgba(17, 24, 39, 0.84);
+      --bg-card-hover: rgba(24, 34, 54, 0.96);
       --bg-modal: #0f172a;
       --border-subtle: rgba(251, 191, 36, 0.25);
-      --border-glow: rgba(251, 191, 36, 0.75);
+      --border-glow: rgba(251, 191, 36, 0.78);
       --text-main: #fffbeb;
       --text-muted: #e2e8f0;
       --accent-gold: #fbbf24;
@@ -19,23 +19,19 @@
     }
 
     body.light-mode {
-      --bg-overlay: linear-gradient(180deg, rgba(255, 251, 235, 0.72) 0%, rgba(248, 250, 252, 0.66) 55%, rgba(254, 243, 199, 0.8) 100%);
-      --bg-card: rgba(255, 255, 255, 0.88);
-      --bg-card-hover: rgba(255, 255, 255, 0.98);
+      --bg-overlay: linear-gradient(180deg, rgba(255, 251, 235, 0.76) 0%, rgba(248, 250, 252, 0.72) 55%, rgba(254, 243, 199, 0.84) 100%);
+      --bg-card: rgba(255, 255, 255, 0.9);
+      --bg-card-hover: rgba(255, 255, 255, 0.99);
       --bg-modal: #ffffff;
       --border-subtle: rgba(180, 83, 9, 0.25);
       --border-glow: rgba(217, 119, 6, 0.7);
       --text-main: #1e293b;
       --text-muted: #334155;
       --accent-gold: #b45309;
-      --shadow-card: 0 18px 36px -14px rgba(15, 23, 42, 0.25);
+      --shadow-card: 0 18px 36px -14px rgba(15, 23, 42, 0.22);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -57,435 +53,232 @@
       position: relative;
     }
 
-    .bg-scrim {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background: var(--bg-overlay);
-    }
+    .bg-scrim { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: var(--bg-overlay); }
+    header, main, footer, .modal-backdrop, .toast { position: relative; z-index: 1; }
 
-    header, main, footer, .modal-backdrop {
-      position: relative;
-      z-index: 1;
-    }
-
-    /* Header */
     header {
-      max-width: 1160px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 20px 24px 0;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      max-width: 1180px; width: 100%; margin: 0 auto; padding: 20px 24px 0;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
     }
 
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 8px 14px 8px 10px;
-      border-radius: 14px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
+      display: flex; align-items: center; gap: 12px; padding: 8px 14px 8px 10px;
+      border-radius: 14px; background: var(--bg-card); border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(8px);
     }
 
     .brand-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
+      width: 40px; height: 40px; border-radius: 10px;
       background: linear-gradient(135deg, #f59e0b, #b45309);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 15px;
-      color: #fffbeb;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 15px; color: #fffbeb;
     }
 
-    .brand-text h2 {
-      font-size: 14.5px;
-      font-weight: 700;
-    }
+    .brand-text h2 { font-size: 14.5px; font-weight: 700; }
+    .brand-text span { font-size: 11.5px; color: var(--text-muted); }
 
-    .brand-text span {
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
-
-    .top-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
+    .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
 
     .clock-pill {
-      padding: 8px 12px;
-      border-radius: 10px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
+      padding: 8px 12px; border-radius: 10px; background: var(--bg-card);
+      border: 1px solid var(--border-subtle); font-size: 12px; font-weight: 600; color: var(--text-muted);
     }
 
     .action-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--border-glow);
+      display: inline-flex; align-items: center; gap: 5px; padding: 8px 11px;
+      border-radius: 10px; border: 1px solid var(--border-glow);
       background: linear-gradient(135deg, rgba(245, 158, 11, 0.3), rgba(180, 83, 9, 0.3));
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
+      color: var(--text-main); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
     }
-
-    .action-btn:hover {
-      border-color: var(--accent-gold);
-      transform: translateY(-1px);
-    }
+    .action-btn.ghost { background: var(--bg-card); border-color: var(--border-subtle); }
+    .action-btn:hover { border-color: var(--accent-gold); transform: translateY(-1px); }
 
     .theme-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-card);
-      color: var(--accent-gold);
-      cursor: pointer;
-      font-size: 16px;
+      width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border-subtle);
+      background: var(--bg-card); color: var(--accent-gold); cursor: pointer; font-size: 16px;
     }
 
-    /* Main */
-    main {
-      max-width: 1160px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 30px 24px 40px;
-    }
+    main { max-width: 1180px; width: 100%; margin: 0 auto; padding: 26px 24px 40px; }
 
     .hero {
-      text-align: center;
-      max-width: 720px;
-      margin: 0 auto 32px;
-      padding: 26px 22px;
-      border-radius: 22px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--shadow-card);
+      text-align: center; max-width: 780px; margin: 0 auto 24px; padding: 24px 22px;
+      border-radius: 22px; background: var(--bg-card); border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card); backdrop-filter: blur(10px);
     }
 
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 13px;
-      border-radius: 999px;
-      background: rgba(245, 158, 11, 0.2);
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      color: var(--accent-gold);
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 12px;
+      display: inline-flex; align-items: center; gap: 8px; padding: 5px 13px; border-radius: 999px;
+      background: rgba(245, 158, 11, 0.2); border: 1px solid rgba(251, 191, 36, 0.45);
+      color: var(--accent-gold); font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; margin-bottom: 10px;
     }
 
-    .hero h1 {
-      font-size: clamp(24px, 3.6vw, 36px);
-      font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 10px;
-    }
+    .hero h1 { font-size: clamp(23px, 3.4vw, 34px); font-weight: 800; line-height: 1.2; margin-bottom: 8px; }
+    .hero p { color: var(--text-muted); font-size: 13.5px; line-height: 1.55; }
 
-    .hero p {
-      color: var(--text-muted);
-      font-size: 14px;
-      line-height: 1.55;
-    }
-
-    .search-wrap {
-      max-width: 460px;
-      margin: 18px auto 0;
-    }
-
+    .search-wrap { max-width: 520px; margin: 16px auto 12px; display: flex; gap: 8px; }
     .search-wrap input {
-      width: 100%;
-      padding: 11px 16px;
-      border-radius: 11px;
-      border: 1px solid var(--border-subtle);
-      background: rgba(15, 23, 42, 0.65);
-      color: #fffbeb;
-      font-family: inherit;
-      font-size: 13.5px;
-      outline: none;
+      flex: 1; padding: 10px 14px; border-radius: 11px; border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.65); color: #fffbeb; font-family: inherit; font-size: 13.5px; outline: none;
+    }
+    body.light-mode .search-wrap input { background: rgba(255, 255, 255, 0.94); color: #1e293b; }
+
+    .filter-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 6px; }
+    .f-chip {
+      padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.45); color: var(--text-muted); font-family: inherit;
+      font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    body.light-mode .f-chip { background: rgba(255, 255, 255, 0.78); }
+    .f-chip.active { background: rgba(245, 158, 11, 0.25); border-color: var(--accent-gold); color: var(--accent-gold); }
+
+    /* Daily Checklist Bar */
+    .checklist-panel {
+      display: none; margin: 0 auto 22px; padding: 18px 20px; border-radius: 18px;
+      background: var(--bg-card); border: 1px solid var(--border-glow); box-shadow: var(--shadow-card);
+      backdrop-filter: blur(10px);
+    }
+    .checklist-panel.open { display: block; }
+    .checklist-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border-subtle);
+    }
+    .checklist-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; }
+    .chk-item {
+      display: flex; align-items: flex-start; gap: 9px; padding: 9px 11px; border-radius: 10px;
+      background: rgba(15, 23, 42, 0.45); border: 1px solid var(--border-subtle); font-size: 12.5px; cursor: pointer;
+    }
+    body.light-mode .chk-item { background: rgba(255, 255, 255, 0.8); }
+    .chk-item input { margin-top: 2px; accent-color: #f59e0b; cursor: pointer; }
+    .chk-item.done span { text-decoration: line-through; opacity: 0.65; }
+
+    /* Group Header */
+    .group-block { margin-bottom: 24px; }
+    .group-title {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;
+      padding: 6px 12px; border-radius: 10px; background: var(--bg-card); border-left: 4px solid var(--accent-gold);
+      font-size: 13px; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase;
     }
 
-    body.light-mode .search-wrap input {
-      background: rgba(255, 255, 255, 0.92);
-      color: #1e293b;
-    }
-
-    /* Cards */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
-    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
 
     .card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 24px;
-      border-radius: 18px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      text-decoration: none;
-      color: inherit;
-      box-shadow: var(--shadow-card);
+      position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 22px;
+      border-radius: 18px; background: var(--bg-card); border: 1px solid var(--border-subtle);
+      color: inherit; box-shadow: var(--shadow-card); backdrop-filter: blur(10px);
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
+    .card:hover { transform: translateY(-4px); background: var(--bg-card-hover); border-color: var(--card-accent, var(--border-glow)); }
+    .card.pinned { border-color: var(--accent-gold); box-shadow: 0 0 0 1px var(--accent-gold), var(--shadow-card); }
 
-    .card:hover {
-      transform: translateY(-5px);
-      background: var(--bg-card-hover);
-      border-color: var(--card-accent, var(--border-glow));
-    }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-
+    .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 8px; }
+    .top-right { display: flex; align-items: center; gap: 6px; }
     .icon-box {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      background: var(--icon-bg);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-size: 21px; background: var(--icon-bg); border: 1px solid rgba(255, 255, 255, 0.14);
     }
-
     .tag {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: rgba(245, 158, 11, 0.18);
-      border: 1px solid rgba(251, 191, 36, 0.3);
-      color: var(--accent-gold);
+      font-size: 10.5px; font-weight: 700; padding: 4px 9px; border-radius: 8px;
+      background: rgba(245, 158, 11, 0.18); border: 1px solid rgba(251, 191, 36, 0.3); color: var(--accent-gold);
     }
-
-    .card h3 {
-      font-size: 19px;
-      font-weight: 700;
-      margin-bottom: 8px;
+    .pin-btn {
+      width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border-subtle);
+      background: transparent; color: var(--text-muted); font-size: 14px; cursor: pointer;
     }
+    .pin-btn.active { color: #fbbf24; border-color: #fbbf24; background: rgba(251, 191, 36, 0.16); }
 
-    .card p {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      line-height: 1.55;
-      margin-bottom: 16px;
+    .card h3 { font-size: 18.5px; font-weight: 700; margin-bottom: 7px; }
+    .card p { font-size: 13px; color: var(--text-muted); line-height: 1.55; margin-bottom: 14px; }
+    .card-meta { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 16px; }
+    .chip { font-size: 11px; padding: 4px 8px; border-radius: 6px; background: rgba(251, 191, 36, 0.14); color: var(--text-main); }
+
+    .sub-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-bottom: 12px; }
+    .sub-row {
+      display: flex; align-items: center; border-radius: 10px;
+      background: rgba(15, 23, 42, 0.55); border: 1px solid var(--border-subtle); overflow: hidden;
+      border-left: 3px solid var(--branch-color, var(--accent-gold));
     }
-
-    .card-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 18px;
-    }
-
-    .chip {
-      font-size: 11.5px;
-      padding: 4px 9px;
-      border-radius: 6px;
-      background: rgba(251, 191, 36, 0.14);
-      color: var(--text-main);
-    }
-
-    .sub-links {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
+    body.light-mode .sub-row { background: rgba(255, 255, 255, 0.88); }
     .sub-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 9px 11px;
-      border-radius: 10px;
-      text-decoration: none;
-      color: var(--text-main);
-      font-size: 12px;
-      font-weight: 700;
-      background: rgba(15, 23, 42, 0.55);
-      border: 1px solid var(--border-subtle);
-      transition: border-color 0.2s ease, transform 0.15s ease, background-color 0.2s ease;
+      flex: 1; display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 9px; text-decoration: none; color: var(--text-main); font-size: 11.5px; font-weight: 700;
     }
-
-    body.light-mode .sub-link {
-      background: rgba(255, 255, 255, 0.85);
+    .sub-link:hover { background: rgba(245, 158, 11, 0.18); }
+    .copy-btn {
+      padding: 8px 7px; border: none; border-left: 1px solid var(--border-subtle);
+      background: transparent; color: var(--accent-gold); font-size: 10.5px; font-weight: 700; cursor: pointer;
     }
-
-    .sub-link:hover {
-      border-color: var(--accent-gold);
-      background: rgba(245, 158, 11, 0.2);
-      transform: translateY(-1px);
-    }
+    .copy-btn:hover { background: rgba(251, 191, 36, 0.16); }
 
     .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 14px;
-      border-top: 1px solid var(--border-subtle);
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--card-accent);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-top: 12px; border-top: 1px solid var(--border-subtle); font-size: 13px; font-weight: 700;
     }
+    .open-link {
+      text-decoration: none; color: var(--card-accent); display: inline-flex; align-items: center; gap: 6px;
+    }
+    .open-link:hover { text-decoration: underline; }
+    .wa-tpl-btn {
+      padding: 5px 9px; border-radius: 8px; border: 1px solid var(--border-subtle);
+      background: rgba(16, 185, 129, 0.16); color: #34d399; font-family: inherit;
+      font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    body.light-mode .wa-tpl-btn { color: #047857; }
+    .wa-tpl-btn:hover { border-color: #34d399; }
 
-    /* Modal Guide */
+    .empty-state {
+      display: none; text-align: center; padding: 34px 20px; border-radius: 18px;
+      background: var(--bg-card); border: 1px solid var(--border-subtle); margin-top: 16px;
+    }
+    .empty-state.show { display: block; }
+
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.78);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 100;
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78); display: none;
+      align-items: center; justify-content: center; padding: 20px; z-index: 100;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
+    .modal-backdrop.open { display: flex; }
     .modal-box {
-      width: 100%;
-      max-width: 720px;
-      max-height: 85vh;
-      overflow-y: auto;
-      border-radius: 18px;
-      background: var(--bg-modal);
-      border: 1px solid var(--border-glow);
-      padding: 24px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+      width: 100%; max-width: 740px; max-height: 85vh; overflow-y: auto; border-radius: 18px;
+      background: var(--bg-modal); border: 1px solid var(--border-glow); padding: 24px; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
     }
-
     .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border-subtle);
-      margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 14px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 16px;
     }
-
     .close-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      border: 1px solid var(--border-subtle);
-      background: transparent;
-      color: var(--text-main);
-      font-size: 18px;
-      cursor: pointer;
+      width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--border-subtle);
+      background: transparent; color: var(--text-main); font-size: 18px; cursor: pointer;
     }
-
-    .guide-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
+    .guide-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .tab-btn {
-      padding: 7px 13px;
-      border-radius: 9px;
-      border: 1px solid var(--border-subtle);
-      background: transparent;
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
+      padding: 7px 12px; border-radius: 9px; border: 1px solid var(--border-subtle);
+      background: transparent; color: var(--text-muted); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
     }
-
-    .tab-btn.active {
-      background: rgba(245, 158, 11, 0.22);
-      border-color: var(--accent-gold);
-      color: var(--accent-gold);
-    }
-
-    .guide-panel {
-      display: none;
-      line-height: 1.6;
-      font-size: 13.5px;
-    }
-
-    .guide-panel.active {
-      display: block;
-    }
-
-    .guide-panel p {
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
-
-    .guide-panel ol, .guide-panel ul {
-      padding-left: 20px;
-      margin-bottom: 12px;
-    }
-
-    .guide-panel li {
-      margin-bottom: 7px;
-    }
-
+    .tab-btn.active { background: rgba(245, 158, 11, 0.22); border-color: var(--accent-gold); color: var(--accent-gold); }
+    .guide-panel { display: none; line-height: 1.6; font-size: 13.5px; }
+    .guide-panel.active { display: block; }
+    .guide-panel p { color: var(--text-muted); margin-bottom: 10px; }
+    .guide-panel ol, .guide-panel ul { padding-left: 20px; margin-bottom: 12px; }
+    .guide-panel li { margin-bottom: 6px; }
     .tip-box {
-      padding: 11px 14px;
-      border-radius: 10px;
-      background: rgba(245, 158, 11, 0.15);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      font-size: 12.5px;
+      padding: 11px 14px; border-radius: 10px; background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(251, 191, 36, 0.35); font-size: 12.5px;
     }
+
+    .toast {
+      position: fixed; right: 20px; bottom: 20px; z-index: 200;
+      padding: 10px 14px; border-radius: 12px; background: #0f172a; color: #fffbeb;
+      border: 1px solid var(--accent-gold); font-size: 12.5px; font-weight: 700;
+      opacity: 0; transform: translateY(8px); transition: opacity 0.2s ease, transform 0.2s ease; pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
 
     footer {
-      max-width: 1160px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 14px 24px 24px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 12px;
-      color: var(--text-muted);
+      max-width: 1180px; width: 100%; margin: 0 auto; padding: 14px 24px 24px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 12px; color: var(--text-muted);
     }
-
-    footer > span {
-      padding: 6px 12px;
-      border-radius: 9px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-    }
+    footer > span { padding: 6px 12px; border-radius: 9px; background: var(--bg-card); border: 1px solid var(--border-subtle); }
 
     @media (max-width: 640px) {
       body { background-attachment: scroll; }
@@ -508,7 +301,9 @@
 
     <div class="top-actions">
       <div class="clock-pill" id="liveClock">Memuat waktu...</div>
-      <button class="action-btn" id="pickBgBtn" type="button">🖼️ Pasang BG</button>
+      <button class="action-btn" id="toggleChecklistBtn" type="button">☑️ Checklist <span id="chkBadge">0/5</span></button>
+      <button class="action-btn ghost" id="pickBgBtn" type="button">🖼️ BG</button>
+      <button class="action-btn ghost" id="resetAllBtn" type="button" title="Reset tema, BG, pin, dan checklist">↺ Reset</button>
       <input type="file" id="bgFileInput" accept="image/*" style="display:none" />
       <button class="action-btn" id="openGuideBtn" type="button">📘 Guide</button>
       <button class="theme-btn" id="themeToggle" type="button" title="Ganti Tema">☀️</button>
@@ -517,243 +312,308 @@
 
   <main>
     <section class="hero">
-      <div class="badge">● Workspace Operasional Terpadu</div>
+      <div class="badge">● Workspace Operasional Terpadu • v2.0</div>
       <h1>Pusat Akses Aplikasi Finance &amp; Administrasi</h1>
-      <p>Pilih modul kerja di bawah untuk Petty Cash, RRAK, LPD, Permohonan Uang Muka (PUM), maupun Approval TTF per cabang.</p>
+      <p>Grup kerja <strong>Kas &amp; Persetujuan</strong> serta <strong>Rekonsiliasi &amp; Audit</strong> dalam satu pintu. Tekan <code>/</code> untuk cari cepat atau <code>?</code> untuk panduan.</p>
 
       <div class="search-wrap">
-        <input type="text" id="searchInput" placeholder="🔍 Cari modul (Petty Cash, RRAK, LPD, PUM, TTF, LBK, TGR, PRG)..." />
+        <input type="text" id="searchInput" placeholder="🔍 Cari modul (Petty Cash, RRAK, LPD, PUM, Arus Kas, TTF, LBK, TGR, PRG)..." />
+        <button class="action-btn ghost" id="clearSearchBtn" type="button">Clear</button>
+      </div>
+
+      <div class="filter-chips" id="filterChips">
+        <button class="f-chip active" data-filter="" type="button">Semua</button>
+        <button class="f-chip" data-filter="lbk" type="button">LBK</button>
+        <button class="f-chip" data-filter="tgr" type="button">TGR</button>
+        <button class="f-chip" data-filter="prg" type="button">PRG</button>
+        <button class="f-chip" data-filter="kas" type="button">Kas &amp; Approval</button>
+        <button class="f-chip" data-filter="audit" type="button">Rekonsiliasi &amp; Audit</button>
+        <button class="f-chip" data-filter="p1" type="button">Periode 1–10</button>
+        <button class="f-chip" data-filter="p2" type="button">Periode 11–Akhir</button>
       </div>
     </section>
 
-    <section class="grid" id="appGrid">
-      <!-- 1. Petty Cash IDM -->
-      <a href="https://tomiaimer.github.io/Petty-Cash-IDM/" target="_blank" rel="noopener noreferrer"
-         class="card"
-         data-keywords="petty cash kas kecil kbs bkk saldo lebak tangerang parung isentral"
-         style="--card-accent: #34d399; --icon-bg: rgba(52, 211, 153, 0.18);">
-        <div>
-          <div class="card-top">
-            <div class="icon-box">💰</div>
-            <span class="tag">KAS &amp; PTJ</span>
-          </div>
-          <h3>Petty Cash IDM</h3>
-          <p>Monitoring saldo harian kas kecil, rekapitulasi KBS &amp; BKK outstanding, serta status pengajuan iSentral lintas cabang.</p>
-          <div class="card-meta">
-            <span class="chip">Saldo Cabang</span>
-            <span class="chip">KBS &amp; BKK</span>
-            <span class="chip">Sync Sheets</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <span>Buka Aplikasi</span>
-          <span>→</span>
-        </div>
-      </a>
-
-      <!-- 2. Sistem RRAK -->
-      <a href="https://tomiaimer.github.io/RRAK/" target="_blank" rel="noopener noreferrer"
-         class="card"
-         data-keywords="rrak whatsapp reminder csv toko kurset nik am as"
-         style="--card-accent: #38bdf8; --icon-bg: rgba(56, 189, 248, 0.18);">
-        <div>
-          <div class="card-top">
-            <div class="icon-box">💬</div>
-            <span class="tag">MONITORING TOKO</span>
-          </div>
-          <h3>Sistem RRAK</h3>
-          <p>Penggabungan data CSV toko, rekap per AM/AS, serta pengiriman reminder WhatsApp otomatis berbasis database NIK.</p>
-          <div class="card-meta">
-            <span class="chip">Multi-CSV</span>
-            <span class="chip">WA Blast</span>
-            <span class="chip">Kontak NIK</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <span>Buka Aplikasi</span>
-          <span>→</span>
-        </div>
-      </a>
-
-      <!-- 3. LPD Smart Rekon -->
-      <a href="https://tomiaimer.github.io/LPD/" target="_blank" rel="noopener noreferrer"
-         class="card"
-         data-keywords="lpd rab fupc oracle dff peremajaan toko rekonsiliasi pdf excel"
-         style="--card-accent: #fbbf24; --icon-bg: rgba(251, 191, 36, 0.18);">
-        <div>
-          <div class="card-top">
-            <div class="icon-box">📑</div>
-            <span class="tag">REKONSILIASI</span>
-          </div>
-          <h3>LPD Smart Rekon</h3>
-          <p>Ekstraksi anggaran RAB (PDF/Excel) dan pencocokan realisasi otomatis terhadap data Invoice FUPC &amp; Oracle DFF.</p>
-          <div class="card-meta">
-            <span class="chip">PDF &amp; Excel RAB</span>
-            <span class="chip">Oracle DFF</span>
-            <span class="chip">FUPC</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <span>Buka Aplikasi</span>
-          <span>→</span>
-        </div>
-      </a>
-
-      <!-- 4. Web PUM -->
-      <a href="https://tomiaimer.github.io/MPUM/" target="_blank" rel="noopener noreferrer"
-         class="card"
-         data-keywords="pum permohonan uang muka mpum pengajuan kas advance"
-         style="--card-accent: #a78bfa; --icon-bg: rgba(167, 139, 250, 0.18);">
-        <div>
-          <div class="card-top">
-            <div class="icon-box">🧾</div>
-            <span class="tag">PERMOHONAN</span>
-          </div>
-          <h3>Web PUM</h3>
-          <p>Pengajuan dan pemantauan Permohonan Uang Muka (PUM) untuk kebutuhan operasional cabang secara terpusat.</p>
-          <div class="card-meta">
-            <span class="chip">MPUM</span>
-            <span class="chip">Uang Muka</span>
-            <span class="chip">Tracking</span>
-          </div>
-        </div>
-        <div class="card-footer">
-          <span>Buka Aplikasi</span>
-          <span>→</span>
-        </div>
-      </a>
-
-      <!-- 5. Web Approve TTF (4 Link per Cabang & Approver) -->
-      <div class="card"
-           data-keywords="approve ttf approver lbk lebak prg parung tgr tangerang cabang persetujuan"
-           style="--card-accent: #fb7185; --icon-bg: rgba(251, 113, 133, 0.18);">
-        <div>
-          <div class="card-top">
-            <div class="icon-box">✅</div>
-            <span class="tag">4 LINK CABANG</span>
-          </div>
-          <h3>Web Approve TTF</h3>
-          <p>Jalur persetujuan TTF terpisah untuk Approver utama dan tiap cabang agar proses validasi tidak tercampur.</p>
-
-          <div class="sub-links">
-            <a class="sub-link" href="https://s.id/ttf-approver" target="_blank" rel="noopener noreferrer">
-              <span>Approver</span>
-              <span>↗</span>
-            </a>
-            <a class="sub-link" href="https://s.id/ttf-lbk" target="_blank" rel="noopener noreferrer">
-              <span>Lebak (LBK)</span>
-              <span>↗</span>
-            </a>
-            <a class="sub-link" href="https://s.id/ttf-prg" target="_blank" rel="noopener noreferrer">
-              <span>Parung (PRG)</span>
-              <span>↗</span>
-            </a>
-            <a class="sub-link" href="https://s.id/ttf-tgr" target="_blank" rel="noopener noreferrer">
-              <span>Tangerang (TGR)</span>
-              <span>↗</span>
-            </a>
-          </div>
-        </div>
-        <div class="card-footer">
-          <span>Pilih Jalur Approval di Atas</span>
-          <span>4/4</span>
-        </div>
+    <section class="checklist-panel" id="checklistPanel">
+      <div class="checklist-head">
+        <strong>☑️ Daily Checklist Operasional (Tersimpan di Browser)</strong>
+        <button class="action-btn ghost" id="clearChecklistBtn" type="button">Bersihkan Centang</button>
+      </div>
+      <div class="checklist-grid" id="checklistGrid">
+        <label class="chk-item"><input type="checkbox" data-chk="c1" /><span>Cek saldo &amp; plafon cabang (LBK 5 jt, TGR 3 jt, PRG 1,5 jt = 9,5 jt)</span></label>
+        <label class="chk-item"><input type="checkbox" data-chk="c2" /><span>Cek KBS 2×24 jam, BKK outstanding &amp; tanggal iSentral</span></label>
+        <label class="chk-item"><input type="checkbox" data-chk="c3" /><span>Cek antrean Web Approve TTF (Approver, LBK, PRG, TGR)</span></label>
+        <label class="chk-item"><input type="checkbox" data-chk="c4" /><span>Pantau rekap &amp; reminder WA RRAK (Periode 1–10 / 11–Akhir)</span></label>
+        <label class="chk-item"><input type="checkbox" data-chk="c5" /><span>Update rekonsiliasi LPD / Uji Arus Kas Rekening PUM</span></label>
       </div>
     </section>
+
+    <!-- GROUP 1: KAS & PERSETUJUAN -->
+    <section class="group-block" id="groupKas">
+      <div class="group-title">
+        <span>💰 Kas &amp; Persetujuan</span>
+        <span>3 Modul</span>
+      </div>
+      <div class="grid" id="gridKas">
+        <article class="card" data-id="petty" data-group="gridKas"
+                 data-keywords="petty cash kas kecil kbs bkk saldo lebak lbk tangerang tgr parung prg isentral 9500000"
+                 style="--card-accent: #34d399; --icon-bg: rgba(52, 211, 153, 0.18);">
+          <div>
+            <div class="card-top">
+              <div class="icon-box">💰</div>
+              <div class="top-right">
+                <span class="tag">KAS &amp; PTJ</span>
+                <button class="pin-btn" type="button" data-pin="petty" title="Sematkan ke atas">☆</button>
+              </div>
+            </div>
+            <h3>Petty Cash IDM</h3>
+            <p>Monitoring saldo harian kas kecil, rekap KBS &amp; BKK outstanding, serta status pengajuan iSentral lintas cabang.</p>
+            <div class="card-meta">
+              <span class="chip">LBK/TGR/PRG</span><span class="chip">KBS &amp; BKK</span><span class="chip">Sync Sheets</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <a class="open-link" href="https://tomiaimer.github.io/Petty-Cash-IDM/" target="_blank" rel="noopener noreferrer">Buka Aplikasi →</a>
+            <button class="wa-tpl-btn" type="button" data-wa="Halo tim, mohon bantu cek & update status KBS/BKK serta tanggal iSentral di Petty Cash IDM hari ini. Link: https://tomiaimer.github.io/Petty-Cash-IDM/">Copy WA</button>
+          </div>
+        </article>
+
+        <article class="card" data-id="mpum" data-group="gridKas"
+                 data-keywords="pum permohonan uang muka mpum pengajuan kas advance lbk tgr prg"
+                 style="--card-accent: #a78bfa; --icon-bg: rgba(167, 139, 250, 0.18);">
+          <div>
+            <div class="card-top">
+              <div class="icon-box">🧾</div>
+              <div class="top-right">
+                <span class="tag">PERMOHONAN</span>
+                <button class="pin-btn" type="button" data-pin="mpum" title="Sematkan ke atas">☆</button>
+              </div>
+            </div>
+            <h3>Web PUM</h3>
+            <p>Pengajuan dan pemantauan Permohonan Uang Muka (PUM) untuk kebutuhan operasional cabang secara terpusat.</p>
+            <div class="card-meta">
+              <span class="chip">MPUM</span><span class="chip">Uang Muka</span><span class="chip">Tracking</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <a class="open-link" href="https://tomiaimer.github.io/MPUM/" target="_blank" rel="noopener noreferrer">Buka Aplikasi →</a>
+            <button class="wa-tpl-btn" type="button" data-wa="Halo, mohon cek pengajuan Permohonan Uang Muka (PUM) terbaru di: https://tomiaimer.github.io/MPUM/">Copy WA</button>
+          </div>
+        </article>
+
+        <article class="card" data-id="ttf" data-group="gridKas"
+                 data-keywords="approve ttf approver lbk lebak prg parung tgr tangerang cabang persetujuan kas"
+                 style="--card-accent: #fb7185; --icon-bg: rgba(251, 113, 133, 0.18);">
+          <div>
+            <div class="card-top">
+              <div class="icon-box">✅</div>
+              <div class="top-right">
+                <span class="tag">4 LINK CABANG</span>
+                <button class="pin-btn" type="button" data-pin="ttf" title="Sematkan ke atas">☆</button>
+              </div>
+            </div>
+            <h3>Web Approve TTF</h3>
+            <p>Jalur persetujuan TTF terpisah per peran &amp; cabang dengan penanda warna agar tidak salah klik.</p>
+            <div class="sub-links">
+              <div class="sub-row" style="--branch-color: #fb7185;">
+                <a class="sub-link" href="https://s.id/ttf-approver" target="_blank" rel="noopener noreferrer"><span>Approver</span><span>↗</span></a>
+                <button class="copy-btn" type="button" data-copy="https://s.id/ttf-approver">Copy</button>
+              </div>
+              <div class="sub-row" style="--branch-color: #34d399;">
+                <a class="sub-link" href="https://s.id/ttf-lbk" target="_blank" rel="noopener noreferrer"><span>Lebak (LBK)</span><span>↗</span></a>
+                <button class="copy-btn" type="button" data-copy="https://s.id/ttf-lbk">Copy</button>
+              </div>
+              <div class="sub-row" style="--branch-color: #a78bfa;">
+                <a class="sub-link" href="https://s.id/ttf-prg" target="_blank" rel="noopener noreferrer"><span>Parung (PRG)</span><span>↗</span></a>
+                <button class="copy-btn" type="button" data-copy="https://s.id/ttf-prg">Copy</button>
+              </div>
+              <div class="sub-row" style="--branch-color: #38bdf8;">
+                <a class="sub-link" href="https://s.id/ttf-tgr" target="_blank" rel="noopener noreferrer"><span>Tangerang (TGR)</span><span>↗</span></a>
+                <button class="copy-btn" type="button" data-copy="https://s.id/ttf-tgr">Copy</button>
+              </div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span style="color: var(--card-accent);">4 Jalur Approval</span>
+            <button class="wa-tpl-btn" type="button" data-wa="Halo, mohon dibantu approval TTF melalui link berikut:%0A- Approver: https://s.id/ttf-approver%0A- LBK: https://s.id/ttf-lbk%0A- PRG: https://s.id/ttf-prg%0A- TGR: https://s.id/ttf-tgr">Copy WA</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- GROUP 2: REKONSILIASI & AUDIT -->
+    <section class="group-block" id="groupAudit">
+      <div class="group-title">
+        <span>📊 Rekonsiliasi &amp; Audit</span>
+        <span>3 Modul</span>
+      </div>
+      <div class="grid" id="gridAudit">
+        <article class="card" data-id="rrak" data-group="gridAudit"
+                 data-keywords="rrak whatsapp reminder csv toko kurset nik am as p1 p2 periode 1 10 11 akhir lbk tgr prg audit"
+                 style="--card-accent: #38bdf8; --icon-bg: rgba(56, 189, 248, 0.18);">
+          <div>
+            <div class="card-top">
+              <div class="icon-box">💬</div>
+              <div class="top-right">
+                <span class="tag">MONITORING TOKO</span>
+                <button class="pin-btn" type="button" data-pin="rrak" title="Sematkan ke atas">☆</button>
+              </div>
+            </div>
+            <h3>Sistem RRAK</h3>
+            <p>Penggabungan CSV toko, rekap AM/AS, absen PTJ fisik (P1 &amp; P2), dan reminder WA berbasis NIK.</p>
+            <div class="card-meta">
+              <span class="chip">Periode 1–10</span><span class="chip">11–Akhir</span><span class="chip">Kontak NIK</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <a class="open-link" href="https://tomiaimer.github.io/RRAK/" target="_blank" rel="noopener noreferrer">Buka Aplikasi →</a>
+            <button class="wa-tpl-btn" type="button" data-wa="Halo tim, mohon segera selesaikan input & kirim fisik PTJ RRAK sesuai jadwal (Periode 1–10 jatuh tempo tgl 15; Periode 11–akhir jatuh tempo tgl 5).">Copy WA</button>
+          </div>
+        </article>
+
+        <article class="card" data-id="lpd" data-group="gridAudit"
+                 data-keywords="lpd rab fupc oracle dff peremajaan toko rekonsiliasi pdf excel audit lbk"
+                 style="--card-accent: #fbbf24; --icon-bg: rgba(251, 191, 36, 0.18);">
+          <div>
+            <div class="card-top">
+              <div class="icon-box">📑</div>
+              <div class="top-right">
+                <span class="tag">REKONSILIASI</span>
+                <button class="pin-btn" type="button" data-pin="lpd" title="Sematkan ke atas">☆</button>
+              </div>
+            </div>
+            <h3>LPD Smart Rekon</h3>
+            <p>Ekstraksi anggaran RAB (PDF/Excel) dan pencocokan realisasi otomatis terhadap Invoice FUPC &amp; Oracle DFF.</p>
+            <div class="card-meta">
+              <span class="chip">PDF &amp; Excel RAB</span><span class="chip">Oracle DFF</span><span class="chip">FUPC</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <a class="open-link" href="https://tomiaimer.github.io/LPD/" target="_blank" rel="noopener noreferrer">Buka Aplikasi →</a>
+            <button class="wa-tpl-btn" type="button" data-wa="Halo, rekon LPD (RAB vs FUPC/Oracle DFF) bisa dicek melalui: https://tomiaimer.github.io/LPD/">Copy WA</button>
+          </div>
+        </article>
+
+        <article class="card" data-id="aruskas" data-group="gridAudit"
+                 data-keywords="arus kas uji rekening pum mandiri bca koran pdf excel berita acara audit"
+                 style="--card-accent: #2dd4bf; --icon-bg: rgba(45, 212, 191, 0.18);">
+          <div>
+            <div class="card-top">
+              <div class="icon-box">📊</div>
+              <div class="top-right">
+                <span class="tag">AUDIT KAS</span>
+                <button class="pin-btn" type="button" data-pin="aruskas" title="Sematkan ke atas">☆</button>
+              </div>
+            </div>
+            <h3>Uji Arus Kas</h3>
+            <p>Konversi mutasi rekening koran Mandiri &amp; BCA menjadi rekap Excel arus kas dan Berita Acara Rekening PUM (Word).</p>
+            <div class="card-meta">
+              <span class="chip">Mandiri &amp; BCA</span><span class="chip">Excel Rekap</span><span class="chip">Berita Acara</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <a class="open-link" href="https://tomiaimer.github.io/Laravel-test/" target="_blank" rel="noopener noreferrer">Buka Aplikasi →</a>
+            <button class="wa-tpl-btn" type="button" data-wa="Halo, tools Uji Arus Kas Rekening PUM (Mandiri & BCA) tersedia di: https://tomiaimer.github.io/Laravel-test/">Copy WA</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="empty-state" id="emptyState">
+      <p style="margin-bottom: 10px;">Modul tidak ditemukan untuk kata kunci / filter tersebut.</p>
+      <button class="action-btn" id="emptyResetBtn" type="button">Tampilkan Semua Modul</button>
+    </div>
   </main>
 
   <div class="modal-backdrop" id="guideModal">
     <div class="modal-box">
       <div class="modal-header">
-        <h3>📘 Panduan Penggunaan Portal &amp; Aplikasi</h3>
+        <h3>📘 Panduan Penggunaan Portal &amp; Aplikasi (v2.0)</h3>
         <button class="close-btn" id="closeGuideBtn" type="button">&times;</button>
       </div>
-
       <div class="guide-tabs">
-        <button class="tab-btn active" data-tab="tab-umum" type="button">Alur Utama</button>
+        <button class="tab-btn active" data-tab="tab-umum" type="button">Alur &amp; Pintasan</button>
         <button class="tab-btn" data-tab="tab-petty" type="button">Petty Cash &amp; PUM</button>
+        <button class="tab-btn" data-tab="tab-arus" type="button">Arus Kas</button>
         <button class="tab-btn" data-tab="tab-approve" type="button">Approve TTF</button>
         <button class="tab-btn" data-tab="tab-rrak-lpd" type="button">RRAK &amp; LPD</button>
       </div>
-
       <div class="guide-panel active" id="tab-umum">
-        <p>Portal ini menyatukan seluruh tautan kerja berbasis GitHub Pages dan pintasan persetujuan dalam satu layar.</p>
         <ol>
-          <li><strong>Pilih Modul:</strong> Klik kartu aplikasi atau tombol cabang pada <em>Web Approve TTF</em>.</li>
-          <li><strong>Pasang Background Lokal:</strong> Klik <em>🖼️ Pasang BG</em> untuk memilih gambar kapal dari perangkat (tersimpan di browser).</li>
-          <li><strong>Upload ke GitHub:</strong> Simpan gambar sebagai <code>bg-sunny.jpg</code> sejajar dengan <code>index.html</code>.</li>
+          <li><strong>Pintasan Keyboard:</strong> Tekan <code>/</code> untuk fokus kolom cari, <code>?</code> untuk buka/tutup Guide, dan <code>Esc</code> untuk menutup popup.</li>
+          <li><strong>Pin Favorit (☆):</strong> Klik bintang di kartu untuk menaikkan modul ke posisi pertama di browser kamu.</li>
+          <li><strong>Background:</strong> Simpan gambar sebagai <code>bg-sunny.jpg</code> sejajar dengan <code>index.html</code> (kompres ringan agar loading cepat), atau pakai tombol <em>🖼️ BG</em>.</li>
+          <li><strong>Keamanan Repo Publik:</strong> Jangan simpan token API (seperti gateway WA), kredensial, atau URL privat sensitif di dalam file HTML publik.</li>
         </ol>
-        <div class="tip-box"><strong>Tips:</strong> Ketik <em>LBK</em>, <em>TGR</em>, <em>PRG</em>, <em>PUM</em>, atau <em>TTF</em> di kolom cari untuk menyaring modul secara instan.</div>
+        <div class="tip-box"><strong>Troubleshooting:</strong> Klik <em>↺ Reset</em> di kanan atas jika ingin mengembalikan tema, background, pin, dan checklist ke awal.</div>
       </div>
-
       <div class="guide-panel" id="tab-petty">
-        <p>Kelola saldo kas kecil sekaligus pengajuan Permohonan Uang Muka (PUM) sebelum realisasi atau tutup buku.</p>
-        <ol>
-          <li>Ajukan atau cek status uang muka di <strong>Web PUM</strong> (<code>MPUM</code>).</li>
-          <li>Pantau saldo cabang, uang tunai, serta mutasi KBS/BKK dan iSentral di <strong>Petty Cash IDM</strong>.</li>
-        </ol>
-        <div class="tip-box"><strong>Cek Rutin:</strong> Pastikan pengajuan uang muka sudah tercatat sebelum rekonsiliasi PTJ.</div>
+        <p>Ajukan dan pantau uang muka di <strong>Web PUM</strong> (<code>MPUM</code>), lalu cek saldo &amp; plafon cabang (LBK 5 jt, TGR 3 jt, PRG 1,5 jt), kas fisik, KBS/BKK, dan iSentral di <strong>Petty Cash IDM</strong>.</p>
       </div>
-
+      <div class="guide-panel" id="tab-arus">
+        <p>Gunakan <strong>Uji Arus Kas</strong> untuk mengolah file rekening koran (PDF/Excel) Bank Mandiri &amp; BCA menjadi laporan rekap arus kas Excel dan Berita Acara Rekening PUM format Word.</p>
+      </div>
       <div class="guide-panel" id="tab-approve">
-        <p><strong>Web Approve TTF</strong> menyediakan 4 tautan terpisah sesuai peran dan wilayah:</p>
         <ul>
-          <li><strong>Approver:</strong> <code>s.id/ttf-approver</code></li>
-          <li><strong>Lebak (LBK):</strong> <code>s.id/ttf-lbk</code></li>
-          <li><strong>Parung (PRG):</strong> <code>s.id/ttf-prg</code></li>
-          <li><strong>Tangerang (TGR):</strong> <code>s.id/ttf-tgr</code></li>
+          <li><strong>Approver:</strong> <code>https://s.id/ttf-approver</code></li>
+          <li><strong>Lebak (LBK):</strong> <code>https://s.id/ttf-lbk</code></li>
+          <li><strong>Parung (PRG):</strong> <code>https://s.id/ttf-prg</code></li>
+          <li><strong>Tangerang (TGR):</strong> <code>https://s.id/ttf-tgr</code></li>
         </ul>
-        <div class="tip-box"><strong>Catatan:</strong> Gunakan link cabang yang sesuai agar antrean persetujuan tidak tertukar antar-wilayah.</div>
       </div>
-
       <div class="guide-panel" id="tab-rrak-lpd">
-        <p>Gunakan <strong>Sistem RRAK</strong> untuk rekap CSV toko &amp; reminder WA, serta <strong>LPD Smart Rekon</strong> untuk pencocokan RAB terhadap FUPC dan Oracle DFF.</p>
-        <div class="tip-box"><strong>Akurasi Data:</strong> Pertahankan NIK sebagai kunci kontak dan format PLU/angka saat mencocokkan file.</div>
+        <p>Gunakan <strong>Sistem RRAK</strong> untuk rekap CSV toko, absen PTJ fisik (P1 tgl 1–10 jatuh tempo tgl 15; P2 tgl 11–akhir jatuh tempo tgl 5), dan reminder WA berbasis NIK. Gunakan <strong>LPD Smart Rekon</strong> untuk pencocokan RAB vs FUPC &amp; Oracle DFF.</p>
       </div>
     </div>
   </div>
 
+  <div class="toast" id="toast">Tersalin</div>
+
   <footer>
-    <span>© 2026 Branch Finance &amp; Admin Tools</span>
-    <span>5 Modul Terhubung • Single-File Portal</span>
+    <span>© 2026 Branch Finance &amp; Admin Tools • v2.0</span>
+    <span>6 Modul Terhubung • Single-File Portal</span>
   </footer>
 
   <script>
+    const toastEl = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2000);
+    }
+
+    // Clock
     function updateClock() {
       const now = new Date();
       document.getElementById('liveClock').textContent =
-        now.toLocaleDateString('id-ID', {
-          weekday: 'short', day: '2-digit', month: 'short', year: 'numeric',
-          hour: '2-digit', minute: '2-digit'
-        }) + ' WIB';
+        now.toLocaleDateString('id-ID', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' WIB';
     }
     updateClock();
     setInterval(updateClock, 30000);
 
+    // Background
+    const DEFAULT_BG = "radial-gradient(circle at 20% 20%, rgba(245, 158, 11, 0.28), transparent 45%), radial-gradient(circle at 80% 75%, rgba(14, 165, 233, 0.25), transparent 50%), url('./bg-sunny.jpg')";
     const savedBg = localStorage.getItem('portal_custom_bg');
-    if (savedBg) {
-      document.body.style.backgroundImage = `url('${savedBg}')`;
-    }
-    const pickBgBtn = document.getElementById('pickBgBtn');
+    if (savedBg) document.body.style.backgroundImage = `url('${savedBg}')`;
+
     const bgFileInput = document.getElementById('bgFileInput');
-    pickBgBtn.addEventListener('click', () => bgFileInput.click());
+    document.getElementById('pickBgBtn').addEventListener('click', () => bgFileInput.click());
     bgFileInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = (ev) => {
-        const dataUrl = ev.target.result;
-        document.body.style.backgroundImage = `url('${dataUrl}')`;
-        try { localStorage.setItem('portal_custom_bg', dataUrl); } catch (err) {}
+        document.body.style.backgroundImage = `url('${ev.target.result}')`;
+        try { localStorage.setItem('portal_custom_bg', ev.target.result); showToast('Background tersimpan'); }
+        catch { showToast('Background aktif (ukuran besar, tidak disimpan)'); }
       };
       reader.readAsDataURL(file);
     });
 
+    // Theme
     const themeBtn = document.getElementById('themeToggle');
-    if (localStorage.getItem('portal_theme') === 'light') {
-      document.body.classList.add('light-mode');
-      themeBtn.textContent = '🌙';
-    }
+    if (localStorage.getItem('portal_theme') === 'light') { document.body.classList.add('light-mode'); themeBtn.textContent = '🌙'; }
     themeBtn.addEventListener('click', () => {
       document.body.classList.toggle('light-mode');
       const isLight = document.body.classList.contains('light-mode');
@@ -761,21 +621,162 @@
       localStorage.setItem('portal_theme', isLight ? 'light' : 'dark');
     });
 
-    const searchInput = document.getElementById('searchInput');
-    const cards = document.querySelectorAll('.card');
-    searchInput.addEventListener('input', (e) => {
-      const q = e.target.value.toLowerCase().trim();
-      cards.forEach(card => {
-        const text = (card.innerText + ' ' + card.dataset.keywords).toLowerCase();
-        card.style.display = text.includes(q) ? 'flex' : 'none';
+    // Daily Checklist
+    const checklistPanel = document.getElementById('checklistPanel');
+    const chkInputs = Array.from(document.querySelectorAll('#checklistGrid input[type="checkbox"]'));
+    const chkBadge = document.getElementById('chkBadge');
+    let chkState = {};
+    try { chkState = JSON.parse(localStorage.getItem('portal_checklist') || '{}'); } catch {}
+
+    function renderChecklist() {
+      let done = 0;
+      chkInputs.forEach(inp => {
+        const isDone = !!chkState[inp.dataset.chk];
+        inp.checked = isDone;
+        inp.closest('.chk-item').classList.toggle('done', isDone);
+        if (isDone) done++;
+      });
+      chkBadge.textContent = `${done}/${chkInputs.length}`;
+    }
+    renderChecklist();
+
+    chkInputs.forEach(inp => {
+      inp.addEventListener('change', () => {
+        chkState[inp.dataset.chk] = inp.checked;
+        localStorage.setItem('portal_checklist', JSON.stringify(chkState));
+        renderChecklist();
       });
     });
 
+    document.getElementById('toggleChecklistBtn').addEventListener('click', () => {
+      checklistPanel.classList.toggle('open');
+    });
+    document.getElementById('clearChecklistBtn').addEventListener('click', () => {
+      chkState = {};
+      localStorage.removeItem('portal_checklist');
+      renderChecklist();
+      showToast('Checklist dibersihkan');
+    });
+
+    // Pin Favorite Cards
+    let pinnedIds = [];
+    try { pinnedIds = JSON.parse(localStorage.getItem('portal_pins') || '[]'); } catch {}
+
+    function applyPins() {
+      ['gridKas', 'gridAudit'].forEach(gridId => {
+        const grid = document.getElementById(gridId);
+        const items = Array.from(grid.querySelectorAll('.card'));
+        items.sort((a, b) => {
+          const ap = pinnedIds.includes(a.dataset.id) ? 0 : 1;
+          const bp = pinnedIds.includes(b.dataset.id) ? 0 : 1;
+          return ap - bp;
+        });
+        items.forEach(card => {
+          const isPinned = pinnedIds.includes(card.dataset.id);
+          card.classList.toggle('pinned', isPinned);
+          const btn = card.querySelector('.pin-btn');
+          if (btn) { btn.classList.toggle('active', isPinned); btn.textContent = isPinned ? '★' : '☆'; }
+          grid.appendChild(card);
+        });
+      });
+    }
+    applyPins();
+
+    document.querySelectorAll('.pin-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.pin;
+        if (pinnedIds.includes(id)) { pinnedIds = pinnedIds.filter(x => x !== id); showToast('Pin dilepas'); }
+        else { pinnedIds.push(id); showToast('Modul disematkan ke atas'); }
+        localStorage.setItem('portal_pins', JSON.stringify(pinnedIds));
+        applyPins();
+      });
+    });
+
+    // Search & Quick Filter Chips
+    const searchInput = document.getElementById('searchInput');
+    const chips = Array.from(document.querySelectorAll('.f-chip'));
+    const allCards = Array.from(document.querySelectorAll('.card'));
+    const emptyState = document.getElementById('emptyState');
+
+    function applyFilter() {
+      const q = searchInput.value.toLowerCase().trim();
+      let totalVisible = 0;
+
+      ['groupKas', 'groupAudit'].forEach(groupId => {
+        const group = document.getElementById(groupId);
+        const groupCards = Array.from(group.querySelectorAll('.card'));
+        let groupVisible = 0;
+        groupCards.forEach(card => {
+          const match = (card.innerText + ' ' + (card.dataset.keywords || '')).toLowerCase().includes(q);
+          card.style.display = match ? 'flex' : 'none';
+          if (match) { groupVisible++; totalVisible++; }
+        });
+        group.style.display = groupVisible > 0 ? 'block' : 'none';
+      });
+
+      emptyState.classList.toggle('show', totalVisible === 0);
+    }
+
+    searchInput.addEventListener('input', () => {
+      chips.forEach(c => c.classList.toggle('active', c.dataset.filter === searchInput.value.toLowerCase().trim()));
+      applyFilter();
+    });
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        searchInput.value = chip.dataset.filter;
+        applyFilter();
+      });
+    });
+    function resetSearch() {
+      searchInput.value = '';
+      chips.forEach(c => c.classList.toggle('active', c.dataset.filter === ''));
+      applyFilter();
+    }
+    document.getElementById('clearSearchBtn').addEventListener('click', resetSearch);
+    document.getElementById('emptyResetBtn').addEventListener('click', resetSearch);
+
+    // Copy Link & Copy WA Template
+    async function copyText(text, label) {
+      try { await navigator.clipboard.writeText(text); showToast(label); }
+      catch { showToast('Gagal menyalin otomatis'); }
+    }
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => copyText(btn.dataset.copy, 'Tersalin: ' + btn.dataset.copy));
+    });
+    document.querySelectorAll('.wa-tpl-btn').forEach(btn => {
+      btn.addEventListener('click', () => copyText(btn.dataset.wa.replace(/%0A/g, '\n'), 'Template WA tersalin'));
+    });
+
+    // Reset All Preferences
+    document.getElementById('resetAllBtn').addEventListener('click', () => {
+      localStorage.removeItem('portal_custom_bg');
+      localStorage.removeItem('portal_theme');
+      localStorage.removeItem('portal_checklist');
+      localStorage.removeItem('portal_pins');
+      document.body.classList.remove('light-mode');
+      themeBtn.textContent = '☀️';
+      document.body.style.backgroundImage = DEFAULT_BG;
+      chkState = {};
+      renderChecklist();
+      pinnedIds = [];
+      applyPins();
+      resetSearch();
+      showToast('Semua preferensi direset');
+    });
+
+    // Guide Modal & Keyboard Shortcuts
     const guideModal = document.getElementById('guideModal');
     document.getElementById('openGuideBtn').addEventListener('click', () => guideModal.classList.add('open'));
     document.getElementById('closeGuideBtn').addEventListener('click', () => guideModal.classList.remove('open'));
-    guideModal.addEventListener('click', (e) => {
-      if (e.target === guideModal) guideModal.classList.remove('open');
+    guideModal.addEventListener('click', (e) => { if (e.target === guideModal) guideModal.classList.remove('open'); });
+
+    document.addEventListener('keydown', (e) => {
+      const typing = ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName);
+      if (e.key === 'Escape') guideModal.classList.remove('open');
+      else if (e.key === '/' && !typing) { e.preventDefault(); searchInput.focus(); }
+      else if (e.key === '?' && !typing) { e.preventDefault(); guideModal.classList.toggle('open'); }
     });
 
     const tabBtns = document.querySelectorAll('.tab-btn');
